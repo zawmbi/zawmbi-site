@@ -21,7 +21,6 @@ const makerAvatar = '/attachments/humanbehindit.jpg';    // small round avatar i
 const appShots = {
   attendize: '/attachments/attendize/dashboard-ring.png',   // phone screenshot (tall)
   shut: '/attachments/shut/1-timer.webp',   // phone screenshot (tall, 660×1434)
-  syllabus: '',            // phone screenshot (tall)
 } as Record<string, string>;
 
 const apps = [
@@ -46,7 +45,8 @@ const apps = [
     tagline: 'Attendance, with momentum.',
     desc: 'A gamified attendance tracker for college and grad students. Log Present, Late, or Absent per class, see how many you can still safely miss, forecast your end-of-term percentage, and earn XP, ranks, streaks, and badges.',
     platforms: ['iPhone', 'iPad'],
-    status: 'App Store soon',
+    status: 'On the App Store',
+    appStore: 'https://apps.apple.com/us/app/attendize/id6760735854',
     href: '/attendize',
     cta: 'See the case study →',
     shot: 'phone',
@@ -59,40 +59,25 @@ const apps = [
     tagline: 'Lock the phone. Begin focus.',
     desc: 'A focus timer with one input. Pick a length and lock your phone, and a block begins. Unlock it early, or go off into another app, and the block breaks. You get ten seconds to lock it again first. No blocklist, no five-more-minutes button.',
     platforms: ['iPhone'],
-    status: 'App Store soon',
+    status: 'On the App Store',
+    appStore: 'https://apps.apple.com/us/app/shut-lock-to-focus/id6814712818',
     href: '/projects/shut/',
     cta: 'See the project →',
     shot: 'phone',
   },
-];
-
-/* In the lab — named, not shipped yet. Rendered in the #lab section.
-   device: 'phone' = iPhone 6.9" shape, 'ipad' = iPad 13" shape.
-   Drop screenshots in public/attachments/lab/ and set `shot`. The card links to `repo`. */
-const labApps = [
   {
-    name: 'BayFinder',
-    platform: 'iOS',
-    device: 'phone',
-    repo: 'https://github.com/zawmbi/emt-app',
-    shot: '',   // e.g. '/attachments/lab/bayfinder.png'
-    hint: 'Exact coordinates and turn-by-turn directions to a hospital\'s emergency bay, built for EMTs who can\'t afford a wrong turn.',
-  },
-  {
+    id: 'animal-restaurant-tracker',
     name: 'Animal Restaurant Tracker',
-    platform: 'iOS',
-    device: 'phone',
-    repo: 'https://github.com/zawmbi/animal-restaurant-tracker-app',
-    shot: '',   // e.g. '/attachments/lab/animal-restaurant.png'
-    hint: 'A companion for the Animal Restaurant game that keeps track of your dishes, staff, and payouts in one place.',
-  },
-  {
-    name: 'Syllabus to Calendar',
-    platform: 'iOS',
-    device: 'phone',
-    repo: 'https://github.com/zawmbi/syllabus-to-calendar',
-    shot: '',   // e.g. '/attachments/lab/syllabus.png'
-    hint: 'Scan a syllabus and have every due date and exam added straight to your calendar.',
+    icon: 'check',
+    logo: '',
+    tagline: 'A companion app for the game Animal Restaurant.',
+    desc: 'A companion for the Animal Restaurant game that keeps track of your dishes, staff, and payouts in one place.',
+    platforms: ['iPhone'],
+    status: 'On the App Store',
+    appStore: 'https://apps.apple.com/us/app/ar-game-progress-tracker/id6812187067',
+    href: 'https://apps.apple.com/us/app/ar-game-progress-tracker/id6812187067',
+    cta: 'View on the App Store',
+    shot: 'none',
   },
 ];
 
@@ -138,7 +123,7 @@ const marqueeRun = [...marqueeItems, ...marqueeItems];
         </div>
         <div class="hero-ticker">
           <span class="tick-label">Open for work</span>
-          <span class="tick-sep">·</span> shipping <strong>monitr</strong>, <strong>Attendize</strong> &amp; <strong>Syllabus&nbsp;to&nbsp;Calendar</strong>
+          <span class="tick-sep">·</span> shipping <strong>monitr</strong>, <strong>Attendize</strong>, <strong>Shut</strong> &amp; <strong>Animal Restaurant Tracker</strong>
         </div>
       </div>
       <aside class="hero-card pxc">
@@ -183,8 +168,8 @@ const marqueeRun = [...marqueeItems, ...marqueeItems];
       </div>
       <div class="approws">
         {apps.map((app, i) => (
-          <article class:list={['approw', 'pxc', { 'approw-flip': i % 2 === 1 }]}>
-            <div class="approw-media">
+          <article class:list={['approw', 'pxc', { 'approw-flip': i % 2 === 1, 'approw-noimg': app.shot === 'none' }]}>
+            {app.shot !== 'none' && <div class="approw-media">
               {app.id === 'monitr' ? (
                 <div style="width: 100%;">
                   <Carousel items={monitrThemes} aspect="16 / 10" interval={4200} />
@@ -208,7 +193,7 @@ const marqueeRun = [...marqueeItems, ...marqueeItems];
                   />
                 </div>
               )}
-            </div>
+            </div>}
             <div class="approw-body">
               <div class="approw-head">
                 <div class:list={['app-icon', 'pxc-sm', { 'app-icon-logo': app.logo }]}>
@@ -236,7 +221,9 @@ const marqueeRun = [...marqueeItems, ...marqueeItems];
               <p class="app-desc">{app.desc}</p>
               <div class="app-meta">
                 {app.platforms.map((p) => <span class="badge badge-plat">{p}</span>)}
-                <span class="badge badge-status">{app.status}</span>
+                {app.appStore
+                  ? <a class="badge badge-status" href={app.appStore} target="_blank" rel="noreferrer">{app.status}</a>
+                  : <span class="badge badge-status">{app.status}</span>}
               </div>
               <div class="app-actions">
                 <a
@@ -466,68 +453,5 @@ const marqueeRun = [...marqueeItems, ...marqueeItems];
     </div>
   </section>
 
-  {/* ---------------- LAB ---------------- */}
-  <section class="section section-alt" id="lab">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="eyebrow">In the lab</div>
-        <h2 class="sec-title">More on the way</h2>
-        <p class="sec-lead">Several projects are currently in development. I'm not committing to release dates yet, but each one links to its GitHub repository, so you can follow the progress as it comes together.</p>
-      </div>
-      <div class="lab-grid">
-        {labApps.map((app) => (
-          <a class="lab-card lab-app pxc" href={app.repo} target="_blank" rel="noreferrer">
-            <div class:list={['lab-shot', `lab-shot-${app.device}`]}>
-              <ImageSlot
-                src={app.shot}
-                alt={`${app.name} screenshot`}
-                placeholder={`${app.name} screenshot coming soon`}
-                style="width: 100%; height: 100%;"
-              />
-            </div>
-            <div class="lab-meta"><span class="badge badge-plat">{app.platform}</span></div>
-            <div class="lab-name">{app.name}</div>
-            <div class="lab-hint">{app.hint}</div>
-            <span class="lab-follow">Follow progress on GitHub →</span>
-          </a>
-        ))}
-        <a class="lab-card lab-cta pxc" href="mailto:linda@zawmbi.com?subject=App%20idea">
-          <div class="lab-plus">+</div>
-          <div class="lab-name">Got an idea?</div>
-          <div class="lab-hint">Tell me what you'd build →</div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  {/* ---------------- NEWSLETTER ---------------- */}
-  <section class="section notify" id="notify">
-    <div class="wrap notify-inner">
-      <span class="notify-mark"><Ghoul kind="head" width={58} /></span>
-      <h2 class="sec-title notify-title">Get the next one first</h2>
-      <p class="sec-lead">I send a brief email whenever I release something new, and I won't use your address for anything else.</p>
-      <form class="notify-form" id="notify-form">
-        <input class="notify-input" type="email" name="email" placeholder="you@email.com" aria-label="Email" required />
-        <button class="btn btn-solid" type="submit">Notify me</button>
-      </form>
-      <div class="notify-done" id="notify-done" hidden>You're on the list. I'll be in touch.</div>
-      <div class="notify-foot">Or just email <a href="mailto:linda@zawmbi.com">linda@zawmbi.com</a></div>
-    </div>
-  </section>
-
   <Footer />
 </Base>
-
-<script>
-  const form = document.getElementById('notify-form') as HTMLFormElement | null;
-  const done = document.getElementById('notify-done');
-  if (form && done) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const email = (form.elements.namedItem('email') as HTMLInputElement | null)?.value.trim();
-      if (!email) return;
-      form.hidden = true;
-      done.hidden = false;
-    });
-  }
-</script>

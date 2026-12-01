@@ -28,10 +28,6 @@ const { items, interval = 4200, aspect = '16 / 9', class: cls = '' } = Astro.pro
       const accent = it.accent ?? 'var(--moss)';
       return (
         <figure class="cz-slide" data-active={i === 0 ? '' : undefined} aria-hidden={i === 0 ? 'false' : 'true'}>
-          <div class="cz-ph" style={`--cz-accent:${accent}`}>
-            <span class="cz-ph-name">{label}</span>
-            <span class="cz-ph-note">screenshot coming</span>
-          </div>
           {it.src && (
             <img class="cz-img" src={it.src} alt={label} loading="lazy" onerror="this.remove()" />
           )}

@@ -58,22 +58,6 @@ import {
     </div>
   </section>
 
-  {/* ---------------- IPHONE DUO ---------------- */}
-  <section class="section section-alt" id="duo">
-    <div class="wrap">
-      <div class="shut-duo pxc">
-        <div class="eyebrow">iPhone Duo</div>
-        <h2 class="hire-cta-title">Fold it shut. <span class="badge shut-coming">Coming in 1.1</span></h2>
-        <p>
-          Shut was built for iPhone Duo, Apple’s foldable. On Duo, folding the phone shut
-          will be the trigger, and the timer will run on the outer display. That arrives in
-          version 1.1.
-        </p>
-        <p>Version 1.0 is the lock version. It runs on every iPhone.</p>
-      </div>
-    </div>
-  </section>
-
   {/* ---------------- WALKTHROUGH ---------------- */}
   <section class="section" id="walkthrough">
     <div class="wrap">
@@ -166,10 +150,6 @@ import {
      exactly so nothing crops. */
   .shut-phone :global(.image-slot) { aspect-ratio: 660 / 1434 !important; }
 
-  .shut-duo { background: var(--cream); border: var(--bd); box-shadow: var(--sh-lg); padding: 34px 38px; max-width: 860px; }
-  .shut-duo .hire-cta-title { margin: 14px 0 0; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .shut-duo p { font-size: 17px; line-height: 1.65; color: var(--dim); margin: 12px 0 0; max-width: 40em; text-wrap: pretty; }
-  .shut-coming { background: var(--gold); }
 
   .shut-walk {
     list-style: none; margin: 0; padding: 0;
@@ -197,7 +177,6 @@ import {
     .shut-walk { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 560px) {
-    .shut-duo { padding: 26px 24px; }
     .shut-walk { gap: 34px 14px; }
     .shut-step h3 { font-size: 17px; }
   }

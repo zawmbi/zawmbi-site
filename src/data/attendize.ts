@@ -7,7 +7,8 @@ export const attendize = {
   tagline: 'Attendance, with momentum.',
   blurb:
     'Attendize turns attendance into momentum. Students log Present, Late, or Absent for each class, see exactly how many classes they can still safely miss, forecast their end-of-term percentage, and earn XP, ranks, streaks, and badges along the way.',
-  status: 'App Store submission ready',
+  status: 'On the App Store',
+  appStore: 'https://apps.apple.com/us/app/attendize/id6760735854',
   platforms: ['iPhone', 'iPad'],
   heroShot: '/attachments/attendize/dashboard-ring.png',
   icon: '/attachments/attendize/icon.png',
@@ -18,7 +19,7 @@ export const attendizeFacts: [string, string][] = [
   ['Role', 'Designed & built end-to-end, solo'],
   ['Platforms', 'iPhone + iPad'],
   ['Year', '2026'],
-  ['Status', 'App Store submission ready'],
+  ['Status', 'On the App Store'],
 ];
 
 /* Stack tags for the hero. */

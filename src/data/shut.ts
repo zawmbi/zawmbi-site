@@ -14,9 +14,7 @@ export const shut = {
   oneLine: 'Shut is a focus timer for iPhone. Pick a length, lock your phone, and a focus block begins.',
   blurb:
     'A focus timer with one input. Pick a length and lock your phone, and a block begins. Unlock it early, or go off into another app, and the block breaks. You get a 10-second grace period to lock it again first.',
-  /* [APP STORE URL] — paste the listing link here. While it is empty, no App
-     Store button or link is rendered anywhere. */
-  appStore: '',
+  appStore: 'https://apps.apple.com/us/app/shut-lock-to-focus/id6814712818',
   contact: 'linda@zawmbi.com',
   support: '/shut/',
   privacy: '/privacy/#shut',
