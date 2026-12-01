@@ -5,11 +5,36 @@ import { navLinks } from '../data/site';
 
 <header class="nav">
   <a class="brand" href="/">
-    <span class="brand-mark"><Ghoul kind="head" width={38} label="Zawmbi" /></span>
-    <span class="wordmark">Zawmbi</span>
+    <span class="brand-mark"><Ghoul kind="head" width={34} label="Zawmbi mascot" /></span>
+    <span class="wordmark">Linda Mansour</span>
   </a>
-  <nav class="nav-links">
+  <nav class="nav-links" aria-label="Main">
     {navLinks.map(([label, href]) => <a href={href}>{label}</a>)}
   </nav>
-  <a class="btn btn-solid nav-cta" href="/#hire">Start a project</a>
+  <a class="btn btn-solid nav-cta" href="/contact">Contact</a>
+
+  {/* Under 920px the links collapse into this menu. <details> needs no JS. */}
+  <details class="nav-menu">
+    <summary>Menu</summary>
+    <nav class="nav-menu-panel" aria-label="Main">
+      {navLinks.map(([label, href]) => <a href={href}>{label}</a>)}
+      <a href="/contact">Contact</a>
+    </nav>
+  </details>
 </header>
+
+<script>
+  /* Close the mobile menu after choosing a link, or on Escape. */
+  const menu = document.querySelector<HTMLDetailsElement>('.nav-menu');
+  if (menu) {
+    menu.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a')) menu.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>

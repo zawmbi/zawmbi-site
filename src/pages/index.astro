@@ -1,457 +1,375 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import Ghoul from '../components/Ghoul.astro';
 import ImageSlot from '../components/ImageSlot.astro';
 import Carousel from '../components/Carousel.astro';
-import { socials } from '../data/site';
+import { socials, contactEmail, experience, education, coursework, skills, appStore, repos } from '../data/site';
 import { monitrThemes } from '../data/monitr';
 import { websites } from '../data/websites';
 import { researchProjects } from '../data/research';
+import { asset } from '../lib/images';
 
-/* ─────────────────────────── YOUR IMAGES ───────────────────────────
-   Drop image files into  public/attachments/  then point each path here.
-   A file at public/attachments/me.jpg is reachable as '/attachments/me.jpg'.
-   Leave a value as '' to show the placeholder box instead.
-   (monitr's screenshots live in src/data/monitr.ts → public/attachments/monitr/.)
-   ──────────────────────────────────────────────────────────────────── */
-const profilePhoto = '/attachments/lindapfp.jpg';   // hero trading-card photo (looks best ~4:3)
-const makerAvatar = '/attachments/humanbehindit.jpg';    // small round avatar in the Studio section
-const appShots = {
-  attendize: '/attachments/attendize/dashboard-ring.png',   // phone screenshot (tall)
-  shut: '/attachments/shut/1-timer.webp',   // phone screenshot (tall, 660×1434)
-} as Record<string, string>;
+/* Images are paths under src/assets (see src/lib/images.ts). */
+const profilePhoto = 'lindapfp.jpg';
+const makerAvatar = 'humanbehindit.jpg';
 
-const apps = [
+interface App {
+  id: string;
+  name: string;
+  logo?: string;
+  meta: string;
+  desc: string;
+  shot?: string;
+  links: { label: string; href: string; primary?: boolean }[];
+}
+
+const apps: App[] = [
   {
     id: 'monitr',
-    name: 'monitr',
-    icon: 'mono',
-    logo: '',
-    tagline: 'Keep tabs on what matters.',
-    desc: 'A real-time dashboard for watching the world: live news, conflict, markets, elections, even satellites, all on one interactive globe you arrange yourself.',
-    platforms: ['Web', 'Desktop', 'Mobile'],
-    status: 'Live',
-    href: 'https://monitr.xyz',
-    cta: 'Open monitr',
-    shot: 'wide',
+    name: 'Monitr',
+    meta: 'Co-founder; I own the backend and data layer. Node/Express, Redis, Firebase, Docker, GitHub Actions. Live at monitr.xyz.',
+    desc: 'A real-time dashboard for world events: live news, conflicts, markets, elections, and satellites on one interactive globe that each user arranges. I co-built it, and my part is the Node/Express backend and data layer: one schema across 95+ external APIs including FRED and SEC EDGAR, Redis caching with backup sources, and live news summaries on the Anthropic API.',
+    links: [
+      { label: 'Visit monitr.xyz', href: 'https://monitr.xyz', primary: true },
+      { label: 'Read the case study', href: '/monitr' },
+    ],
   },
   {
     id: 'attendize',
     name: 'Attendize',
-    icon: 'check',
-    logo: '/attachments/attendize/icon.png',
-    tagline: 'Attendance, with momentum.',
-    desc: 'A gamified attendance tracker for college and grad students. Log Present, Late, or Absent per class, see how many you can still safely miss, forecast your end-of-term percentage, and earn XP, ranks, streaks, and badges.',
-    platforms: ['iPhone', 'iPad'],
-    status: 'On the App Store',
-    appStore: 'https://apps.apple.com/us/app/attendize/id6760735854',
-    href: '/attendize',
-    cta: 'See the case study →',
-    shot: 'phone',
+    logo: 'attendize/icon.png',
+    meta: 'Solo developer. React Native, Expo, TypeScript. On the App Store.',
+    desc: 'An attendance tracker for college and grad students. You log Present, Late, or Absent for each class, and the app shows how many more classes you can miss, forecasts your end-of-term percentage, and awards XP, ranks, streaks, and badges.',
+    shot: 'attendize/dashboard-ring.png',
+    links: [
+      { label: 'View on the App Store', href: appStore.attendize, primary: true },
+      { label: 'Read the case study', href: '/attendize' },
+      { label: 'View the code', href: repos.attendize },
+    ],
   },
   {
     id: 'shut',
     name: 'Shut',
-    icon: 'lock',
-    logo: '',
-    tagline: 'Lock the phone. Begin focus.',
-    desc: 'A focus timer with one input. Pick a length and lock your phone, and a block begins. Unlock it early, or go off into another app, and the block breaks. You get ten seconds to lock it again first. No blocklist, no five-more-minutes button.',
-    platforms: ['iPhone'],
-    status: 'On the App Store',
-    appStore: 'https://apps.apple.com/us/app/shut-lock-to-focus/id6814712818',
-    href: '/projects/shut/',
-    cta: 'See the project →',
-    shot: 'phone',
+    meta: 'Solo developer. Swift 6, SwiftUI, SwiftData. On the App Store.',
+    desc: 'A focus timer for iPhone with one input. You pick a length and lock your phone, and a focus block begins. Unlocking early or switching to another app breaks the block, after a ten-second grace period to lock the phone again.',
+    shot: 'shut/1-timer.webp',
+    links: [
+      { label: 'View on the App Store', href: appStore.shut, primary: true },
+      { label: 'Read about the project', href: '/projects/shut/' },
+      { label: 'View the code', href: repos.shut },
+    ],
   },
   {
     id: 'animal-restaurant-tracker',
     name: 'Animal Restaurant Tracker',
-    icon: 'check',
-    logo: '',
-    tagline: 'A companion app for the game Animal Restaurant.',
-    desc: 'A companion for the Animal Restaurant game that keeps track of your dishes, staff, and payouts in one place.',
-    platforms: ['iPhone'],
-    status: 'On the App Store',
-    appStore: 'https://apps.apple.com/us/app/ar-game-progress-tracker/id6812187067',
-    href: 'https://apps.apple.com/us/app/ar-game-progress-tracker/id6812187067',
-    cta: 'View on the App Store',
-    shot: 'none',
+    meta: 'Solo developer. Flutter/Dart, with game data from Python scrapers. On the App Store.',
+    desc: 'A companion app for the game Animal Restaurant. It keeps track of your dishes, staff, and payouts in one place.',
+    links: [
+      { label: 'View on the App Store', href: appStore.animalRestaurantTracker, primary: true },
+      { label: 'View the code', href: repos.animalRestaurantTracker },
+      { label: 'Privacy policy', href: '/privacy/animal-restaurant-tracker' },
+    ],
   },
 ];
 
-const services = [
-  ['Web apps, end to end', 'I handle the full process, from design and build through to deployment, whether the result is a dashboard, an internal tool, or a product that needs to work reliably from day one.'],
-  ['iOS apps', 'Native applications taken all the way through App Store review. Two are currently live, and there is room for yours.'],
-  ['MVPs on a deadline', 'I turn an idea into a working, testable product within a few weeks, keeping the first version focused so that it reaches users quickly.'],
-];
-
-const steps = [
-  ['Define the first version', 'We agree on what the first release genuinely needs to include, and what can wait until later.'],
-  ['Build in stages', 'You see working software each week, rather than waiting for a single reveal at the end.'],
-  ['Launch and refine', 'We release early, observe how the product is used, and improve the areas that matter most.'],
-];
-
-const tools = ['Swift & SwiftUI', 'React', 'TypeScript', 'Node.js', 'Python', 'Bioinformatics', 'App Store shipping'];
-
-const principles = [
-  ['Focused', 'Each app is built to do one job well, without unnecessary features and minimizing clutter.'],
-  ['Shipped, then improved', 'I prioritize getting a working product into use over perfecting a plan in advance.'],
-  ['Built for real use', 'Designed for people who are busy and value their time.'],
-];
-
-const marqueeItems = ['Independent developer', 'Open for work', 'iOS + web', 'Built start to finish', 'Full-Stack', 'Bioinformatics', 'AI Integrations'];
-const marqueeRun = [...marqueeItems, ...marqueeItems];
+const ext = (href: string) => href.startsWith('http');
+const phylabeler = researchProjects[0];
+const site = websites[0];
 ---
 
 <Base>
   <Nav />
 
-  {/* ---------------- HERO ---------------- */}
-  <section class="hero" id="top">
-    <div class="hero-grid wrap">
-      <div class="hero-copy">
-        <div class="eyebrow">Independent developer · Chicago</div>
-        <h1 class="hero-title" style="font-family: Inconsolata, ui-monospace, monospace;">Hi, I'm Linda!</h1>
-        <p class="hero-sub">
-          I design, build, and ship software within several niches. More specifically, I enjoy building websites and applications that are data intensive and useful to the end user!
-        </p>
-        <div class="hero-cta">
-          <a class="btn btn-solid" href="#hire">Work with me</a>
-          <a class="btn btn-ghost" href="#apps">Check out the apps →</a>
-        </div>
-        <div class="hero-ticker">
-          <span class="tick-label">Open for work</span>
-          <span class="tick-sep">·</span> shipping <strong>monitr</strong>, <strong>Attendize</strong>, <strong>Shut</strong> &amp; <strong>Animal Restaurant Tracker</strong>
-        </div>
-      </div>
-      <aside class="hero-card pxc">
-        <ImageSlot
-          src={profilePhoto}
-          alt="Photo of Linda Mansour"
-          placeholder="Drop a photo of you"
-          style="width: 100%; aspect-ratio: 4 / 3;"
-        />
+  <main id="main">
+    {/* ---------------- HERO ---------------- */}
+    <section class="hero" id="top">
+      <div class="hero-grid wrap">
         <div>
-          <div class="pc-name">Zawmbi</div>
-          <div class="pc-role">Developer · Creator of monitr</div>
+          <h1 class="hero-title">Linda Mansour</h1>
+          <p class="hero-sub">
+            Software engineer. I built decisio media's production mobile app, co-founded Monitr,
+            and have three apps on the App Store.
+          </p>
+          <p class="hero-loc">
+            Based in Chicago. Open to roles in Chicago, hybrid, or remote. Available full time immediately.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-solid" href={`mailto:${contactEmail}`}>Email me</a>
+            <a class="btn btn-ghost" href="#experience">See my experience</a>
+          </div>
         </div>
-        <div class="pc-list">
-          <div class="pc-row"><span class="pc-k">Email</span><a class="pc-v" href="mailto:linda@zawmbi.com">linda@zawmbi.com</a></div>
-          <div class="pc-row"><span class="pc-k">GitHub</span><a class="pc-v" href={socials.github} target="_blank" rel="noreferrer">github.com/zawmbi</a></div>
-          <div class="pc-row"><span class="pc-k">LinkedIn</span><a class="pc-v" href={socials.linkedin} target="_blank" rel="noreferrer">linkedin.com/in/lindamansourr</a></div>
-          <div class="pc-row"><span class="pc-k">Twitter</span><a class="pc-v" href={socials.twitter} target="_blank" rel="noreferrer">@zawmbiawmbi</a></div>
-        </div>
-        <div class="pc-avail">Open for work</div>
-      </aside>
-    </div>
-  </section>
-
-  {/* ---------------- MARQUEE ---------------- */}
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      {marqueeRun.map((s) => <span>{s}</span>)}
-    </div>
-  </div>
-
-  {/* ---------------- APPS ---------------- */}
-  <section class="section" id="apps">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="eyebrow">The apps</div>
-        <div class="title-mascot">
-          <h2 class="sec-title" style="font-family: Onest, system-ui, sans-serif;">What I've shipped</h2>
-          <Ghoul kind="walk" width={76} label="Zawmbi zombie walking" />
-        </div>
-        <p class="sec-lead">I enjoy working within a variety of niches. Bring any problem, and I'll come up with a solution. </p>
+        <aside class="hero-card" aria-label="Contact details">
+          <ImageSlot
+            src={profilePhoto}
+            alt="Photo of Linda Mansour"
+            style="width: 100%; aspect-ratio: 4 / 3;"
+            widths={[360, 720]}
+            sizes="360px"
+            eager
+          />
+          <div>
+            <div class="pc-name">Linda Mansour</div>
+            <div class="pc-role">Software Engineer</div>
+          </div>
+          <div class="pc-list">
+            <div class="pc-row"><span class="pc-k">Email</span><a class="pc-v" href={`mailto:${contactEmail}`}>{contactEmail}</a></div>
+            <div class="pc-row"><span class="pc-k">GitHub</span><a class="pc-v" href={socials.github} target="_blank" rel="noreferrer">github.com/zawmbi</a></div>
+            <div class="pc-row"><span class="pc-k">LinkedIn</span><a class="pc-v" href={socials.linkedin} target="_blank" rel="noreferrer">linkedin.com/in/lindamansourr</a></div>
+            <div class="pc-row"><span class="pc-k">Twitter</span><a class="pc-v" href={socials.twitter} target="_blank" rel="noreferrer">@zawmbiawmbi</a></div>
+          </div>
+        </aside>
       </div>
-      <div class="approws">
-        {apps.map((app, i) => (
-          <article class:list={['approw', 'pxc', { 'approw-flip': i % 2 === 1, 'approw-noimg': app.shot === 'none' }]}>
-            {app.shot !== 'none' && <div class="approw-media">
-              {app.id === 'monitr' ? (
-                <div style="width: 100%;">
-                  <Carousel items={monitrThemes} aspect="16 / 10" interval={4200} />
+    </section>
+
+    {/* ---------------- EXPERIENCE ---------------- */}
+    <section class="section section-alt" id="experience">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title">Experience</h2>
+        </div>
+        <div class="rows">
+          {experience.map((x) => (
+            <div class="row">
+              <div class="row-dates">{x.dates}</div>
+              <div>
+                <h3 class="row-role">{x.role}</h3>
+                <p class="row-place">
+                  {x.href ? <a href={x.href} target="_blank" rel="noreferrer">{x.place}</a> : x.place}
+                </p>
+                <p class="row-desc">{x.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p class="after-rows">
+          <strong>Publication and awards:</strong> Co-author, "Herbaria provide a valuable resource for
+          obtaining informative mRNA", bioRxiv preprint (2026). Walker Excellence in Computational
+          Biology Award (2024, 2025). Dean's List, College of Engineering (Spring 2025).
+        </p>
+      </div>
+    </section>
+
+    {/* ---------------- APPS ---------------- */}
+    <section class="section" id="apps">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="title-mascot">
+            <h2 class="sec-title">Shipped apps</h2>
+            <Ghoul kind="walk" width={64} label="The Zawmbi zombie mascot walking" />
+          </div>
+          <p class="sec-lead">A web product I co-founded and three iOS apps I built on my own.</p>
+        </div>
+        <div class="projects">
+          {apps.map((app) => {
+            const logo = asset(app.logo);
+            const hasMedia = app.id === 'monitr' || !!asset(app.shot);
+            return (
+              <article class:list={['project', { 'project-noimg': !hasMedia }]} id={`app-${app.id}`}>
+                {hasMedia && (
+                  <div class="project-media">
+                    {app.id === 'monitr' ? (
+                      <Carousel items={monitrThemes} aspect="16 / 10" interval={4200} label="Monitr colour themes" />
+                    ) : (
+                      <div class="device-phone">
+                        <ImageSlot
+                          src={app.shot}
+                          alt={`${app.name} screenshot`}
+                          style={app.id === 'shut' ? 'aspect-ratio: 660 / 1434;' : ''}
+                          widths={[250, 500]}
+                          sizes="250px"
+                        />
+                      </div>
+                    )}
+                  </div>
+                )}
+                <div class="project-body">
+                  <div class="project-head">
+                    {logo && <Image class="project-icon" src={logo} alt="" width={52} height={52} />}
+                    <h3 class="project-name">{app.name}</h3>
+                  </div>
+                  <p class="project-meta">{app.meta}</p>
+                  <p class="project-desc">{app.desc}</p>
+                  <div class="project-links">
+                    {app.links.map((l) => (
+                      <a
+                        class={l.primary ? 'btn btn-solid' : 'tlink'}
+                        href={l.href}
+                        target={ext(l.href) ? '_blank' : undefined}
+                        rel={ext(l.href) ? 'noreferrer' : undefined}
+                      >{l.label}</a>
+                    ))}
+                  </div>
                 </div>
-              ) : app.shot === 'phone' ? (
-                <div class="device-phone">
-                  <ImageSlot
-                    src={appShots[app.id] ?? ''}
-                    alt={`${app.name} screenshot`}
-                    placeholder={`Drop a ${app.name} screenshot`}
-                    style="width: 100%; height: 100%;"
-                  />
-                </div>
-              ) : (
-                <div class:list={['shot', `shot-${app.shot}`]}>
-                  <ImageSlot
-                    src={appShots[app.id] ?? ''}
-                    alt={`${app.name} screenshot`}
-                    placeholder={`Drop a ${app.name} screenshot`}
-                    style="width: 100%; height: 100%;"
-                  />
-                </div>
-              )}
-            </div>}
-            <div class="approw-body">
-              <div class="approw-head">
-                <div class:list={['app-icon', 'pxc-sm', { 'app-icon-logo': app.logo }]}>
-                  {app.logo && (
-                    <img class="app-icon-img" src={app.logo} alt={`${app.name} app icon`} width="56" height="56" />
-                  )}
-                  {!app.logo && app.icon === 'check' && (
-                    <svg viewBox="0 0 40 40" class="ag"><path d="M11 21 l6 6 l12 -14" /></svg>
-                  )}
-                  {!app.logo && app.icon === 'cal' && (
-                    <svg viewBox="0 0 40 40" class="ag"><rect x="9" y="11" width="22" height="20" rx="3" /><path d="M9 17 H31 M15 8 V13 M25 8 V13" /></svg>
-                  )}
-                  {!app.logo && app.icon === 'lock' && (
-                    <svg viewBox="0 0 40 40" class="ag"><rect x="10" y="18" width="20" height="15" rx="2" /><path d="M14 18 V13 a6 6 0 0 1 12 0 V18" /></svg>
-                  )}
-                  {!app.logo && app.icon === 'mono' && (
-                    <svg viewBox="0 0 40 40" class="ag"><path d="M8 26 l7 -9 l6 5 l5 -10 l6 8" /></svg>
-                  )}
-                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    {/* ---------------- RESEARCH ---------------- */}
+    <section class="section section-alt" id="research">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title">Research software</h2>
+          <p class="sec-lead">
+            Tools I built as a research assistant in the Walker Lab at UIC. Each one checks a
+            phylogenetic tree or a plant clade against public NCBI data.
+          </p>
+        </div>
+        <div class="projects">
+          <article class="project project-wide">
+            <a class="project-media" href={phylabeler.href} aria-label="Read the PhyLabeler case study">
+              <ImageSlot
+                src={phylabeler.cardShot}
+                alt={phylabeler.shotAlt}
+                style="width: 100%; aspect-ratio: 16 / 10;"
+                widths={[800, 1400]}
+                sizes="(max-width: 1120px) 95vw, 1060px"
+              />
+            </a>
+            <div class="project-body">
+              <h3 class="project-name">PhyLabeler</h3>
+              <p class="project-meta">Solo developer. Python, standard library only. Open source.</p>
+              <p class="project-desc">{phylabeler.desc}</p>
+              <ul class="project-points">
+                {phylabeler.points.map((p) => <li>{p}</li>)}
+              </ul>
+              <p class="project-desc">
+                It indexes 2.9 million NCBI taxa. On the bundled 232-tip plant tree, 10 of the 22
+                conflicts trace back to a single tip, and five independent proof checks confirm the
+                reported numbers.
+              </p>
+              <div class="project-links">
+                <a class="btn btn-solid" href={phylabeler.href}>Read the case study</a>
+                <a class="tlink" href={repos.phylabeler} target="_blank" rel="noreferrer">View the code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="note-entry">
+            <h3 class="project-name">MissMap</h3>
+            <p class="project-meta">Python, NCBI Entrez API.</p>
+            <p class="project-desc">
+              My M.S. thesis pipeline. Reports which sequence data types are public for each species
+              in a plant clade and which are missing. Presented at Botany 2025.
+            </p>
+            <div class="project-links">
+              <a class="tlink" href={repos.missmap} target="_blank" rel="noreferrer">View the code</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    {/* ---------------- CLIENT WEBSITE ---------------- */}
+    <section class="section" id="websites">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title">Client website</h2>
+        </div>
+        <article class="project project-wide">
+          <a class="project-media" href={site.href} target="_blank" rel="noreferrer" aria-label={`Visit ${site.domain}`}>
+            <ImageSlot
+              src={site.shot}
+              alt={site.shotAlt}
+              class="image-top"
+              style="width: 100%; aspect-ratio: 16 / 9;"
+              widths={[800, 1400]}
+              sizes="(max-width: 1120px) 95vw, 1060px"
+            />
+          </a>
+          <div class="project-body">
+            <h3 class="project-name">{site.name}</h3>
+            <p class="project-meta">{site.meta}</p>
+            <p class="project-desc">{site.desc}</p>
+            <ul class="project-points">
+              {site.points.map((p) => <li>{p}</li>)}
+            </ul>
+            <div class="project-links">
+              <a class="btn btn-solid" href={site.href} target="_blank" rel="noreferrer">Visit {site.domain}</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    {/* ---------------- EDUCATION + SKILLS ---------------- */}
+    <section class="section section-alt" id="education">
+      <div class="wrap two-col">
+        <div>
+          <h2 class="sec-title" style="margin-bottom: 24px;">Education</h2>
+          <div class="rows">
+            {education.map((e) => (
+              <div class="row">
+                <div class="row-dates">{e.dates}</div>
                 <div>
-                  <h3 class="app-name">{app.name}</h3>
-                  <div class="app-tag">{app.tagline}</div>
+                  <h3 class="row-role">{e.degree}</h3>
+                  <p class="row-place">{e.place}</p>
+                  {e.note && <p class="row-desc">{e.note}</p>}
                 </div>
               </div>
-              <p class="app-desc">{app.desc}</p>
-              <div class="app-meta">
-                {app.platforms.map((p) => <span class="badge badge-plat">{p}</span>)}
-                {app.appStore
-                  ? <a class="badge badge-status" href={app.appStore} target="_blank" rel="noreferrer">{app.status}</a>
-                  : <span class="badge badge-status">{app.status}</span>}
-              </div>
-              <div class="app-actions">
-                <a
-                  class="btn btn-solid app-link"
-                  href={app.href}
-                  target={app.href.startsWith('http') ? '_blank' : undefined}
-                  rel="noreferrer"
-                >{app.cta}</a>
-                {app.id === 'monitr' && <a class="btn btn-ghost" href="/monitr">See the case study →</a>}
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-
-  {/* ---------------- RESEARCH / BIOINFORMATICS ---------------- */}
-  <section class="section section-well" id="research">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="eyebrow">Research &amp; data</div>
-        <h2 class="sec-title">Bioinformatics tooling</h2>
-        <p class="sec-lead">Scientific software: algorithms over phylogenetic trees and reference taxonomies, written so that a researcher can run it, read the answer, and check the answer is right.</p>
-      </div>
-      <div class="site-list">
-        {researchProjects.map((r) => (
-          <article class="site-card rsch pxc">
-            <a class="site-frame" href={r.href} aria-label={`Read the ${r.name} case study`}>
-              <div class="site-bar">
-                <span class="site-dots"><i></i><i></i><i></i></span>
-                <span class="site-url">{r.barLabel}</span>
-              </div>
-              <div class="site-shot">
-                <ImageSlot
-                  src={r.cardShot}
-                  alt={r.shotAlt}
-                  placeholder={`${r.name} screenshot`}
-                  style="width: 100%; height: 100%;"
-                />
-              </div>
-            </a>
-            <div class="site-body">
-              <div class="site-body-main">
-                <div class="site-head">
-                  <span class="site-icon rsch-icon pxc-sm">
-                    <svg viewBox="0 0 40 40" class="ag" aria-hidden="true">
-                      <path d="M7 20 H14 M14 9 V31 M14 9 H22 M14 31 H22 M22 9 V15 M22 15 H30 M22 9 H30 M22 31 V25 M22 25 H30 M22 31 H30" />
-                    </svg>
-                  </span>
-                  <div>
-                    <h3 class="app-name">{r.name}</h3>
-                    <div class="app-tag">{r.tagline}</div>
-                  </div>
-                </div>
-                <p class="app-desc">{r.desc}</p>
-                <div class="site-foot">
-                  <a class="btn btn-solid" href={r.href}>Read the case study →</a>
-                  <a class="btn btn-ghost" href={r.repo} target="_blank" rel="noreferrer">View the code ↗</a>
-                  <span class="site-meta">{r.meta.join(' · ')}</span>
-                </div>
-              </div>
-              <div class="site-body-side">
-                <ul class="site-points">
-                  {r.points.map((p) => <li>{p}</li>)}
-                </ul>
-                <div class="app-meta">
-                  {r.tags.map((t) => <span class="badge badge-plat">{t}</span>)}
-                </div>
-              </div>
-            </div>
-            <div class="rsch-stats">
-              {r.stats.map(([n, l]) => (
-                <div class="mon-stat">
-                  <div class="mon-stat-n">{n}</div>
-                  <div class="mon-stat-l">{l}</div>
-                </div>
-              ))}
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  {/* ---------------- WEBSITES ---------------- */}
-  <section class="section" id="websites">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="eyebrow">Client work</div>
-        <h2 class="sec-title">Websites I've built</h2>
-        <p class="sec-lead">Sites for real businesses, designed and built end to end, then handed over running. Each one is live right now.</p>
-      </div>
-      <div class="site-list">
-        {websites.map((w) => (
-          <article class="site-card pxc">
-            <a class="site-frame" href={w.href} target="_blank" rel="noreferrer" aria-label={`Visit ${w.domain}`}>
-              <div class="site-bar">
-                <span class="site-dots"><i></i><i></i><i></i></span>
-                <span class="site-url">{w.domain}</span>
-              </div>
-              <div class="site-shot">
-                <ImageSlot
-                  src={w.shot}
-                  alt={w.shotAlt}
-                  placeholder={`${w.name} screenshot`}
-                  style="width: 100%; height: 100%;"
-                />
-              </div>
-            </a>
-            <div class="site-body">
-              <div class="site-body-main">
-                <div class="site-head">
-                  <span class="site-icon pxc-sm">
-                    <img src={w.icon} alt={`${w.name} logo`} width="52" height="52" />
-                  </span>
-                  <div>
-                    <h3 class="app-name">{w.name}</h3>
-                    <div class="app-tag">{w.tagline}</div>
-                  </div>
-                </div>
-                <p class="app-desc">{w.desc}</p>
-                <div class="site-foot">
-                  <a class="btn btn-solid" href={w.href} target="_blank" rel="noreferrer">Visit {w.domain} →</a>
-                  <span class="site-meta">{w.meta.join(' · ')}</span>
-                </div>
-              </div>
-              <div class="site-body-side">
-                <ul class="site-points">
-                  {w.points.map((p) => <li>{p}</li>)}
-                </ul>
-                <div class="app-meta">
-                  {w.tags.map((t) => <span class="badge badge-plat">{t}</span>)}
-                </div>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  {/* ---------------- HIRE ---------------- */}
-  <section class="section section-alt" id="hire">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="eyebrow">Work with me</div>
-        <h2 class="sec-title">Let's build<br />something together</h2>
-        <p class="sec-lead">I take on a limited number of freelance and contract projects between my own releases, and I'm open to the right full-time role.</p>
-      </div>
-      <div class="serv-grid">
-        {services.map(([t, d], i) => (
-          <div class="serv-card pxc">
-            <span class="serv-no">{String(i + 1).padStart(2, '0')}</span>
-            <h4>{t}</h4>
-            <p>{d}</p>
+            ))}
           </div>
-        ))}
-      </div>
-      <div class="toolbox pxc">
-        <span class="tb-label">The toolbox</span>
-        <div class="tb-chips">
-          {tools.map((s) => <span class="tb-chip">{s}</span>)}
+          <p class="after-rows"><strong>Coursework:</strong> {coursework}</p>
+        </div>
+        <div id="skills">
+          <h2 class="sec-title" style="margin-bottom: 24px;">Skills</h2>
+          <dl class="skills">
+            {skills.map(([k, v]) => (
+              <div><dt>{k}</dt><dd>{v}</dd></div>
+            ))}
+          </dl>
         </div>
       </div>
-      <div class="how-strip pxc">
-        {steps.map(([t, d], i) => (
-          <div class="how-step">
-            <span class="how-no">{i + 1}</span>
-            <div>
-              <div class="how-t">{t}</div>
-              <div class="how-d">{d}</div>
-            </div>
-          </div>
-        ))}
-      </div>
-      <div class="hire-cta pxc">
-        <div>
-          <h3 class="hire-cta-title">Have a project in mind?</h3>
-          <p class="hire-cta-sub">Tell me what you're building, and I'll give you a straightforward assessment of whether I'm the right fit for it.</p>
-        </div>
-        <a class="btn btn-solid btn-lg" href="/contact">Email me</a>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  {/* ---------------- STUDIO ---------------- */}
-  <section class="section" id="studio">
-    <div class="wrap studio-grid">
-      <div class="studio-copy">
-        <div class="eyebrow">About me</div>
-        <h2 class="sec-title">What I<br />build</h2>
-        <p class="studio-p">
-          I studied data science, and most of what I build comes back to data:
-          gathering it, making sense of it, and turning it into something people can
-          actually use. The projects here started from problems I kept running into,
-          and the ones that worked well ended up on this page.
+    {/* ---------------- ABOUT ---------------- */}
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="sec-head" style="margin-bottom: 20px;">
+          <h2 class="sec-title">About</h2>
+        </div>
+        <p class="about-p">
+          I studied data science, and most of what I build comes back to data: collecting it,
+          making sense of it, and turning it into something people can use. I have shipped apps in
+          Swift, React Native, and Flutter. Most of the projects on this page started as problems I
+          kept running into myself.
         </p>
-        <p class="studio-p">
-          These projects differ on the surface, but they share a common principle. I
-          believe software should respect the time of the people using it, and I keep
-          that in mind across everything I build.
+        <p class="about-p" id="hire">
+          I also take on some freelance web and app work. The Lightning Auto Plus site above is one
+          example. <a class="tlink" href="/contact">Contact me</a> about a project.
         </p>
         <div class="maker">
           <ImageSlot
             src={makerAvatar}
             alt="Linda Mansour"
-            placeholder="You"
-            style="width: 60px; height: 60px; flex: none; border-radius: 50%;"
+            style="width: 56px; height: 56px; flex: none;"
+            widths={[112]}
+            sizes="56px"
           />
           <div>
             <div class="maker-name">Linda Mansour</div>
-            <div class="maker-role">Designer and developer</div>
+            <div class="maker-role">Software engineer, Chicago</div>
           </div>
         </div>
       </div>
-      <div class="principles">
-        {principles.map(([t, d], i) => (
-          <div class="principle pxc">
-            <span class="principle-no">{String(i + 1).padStart(2, '0')}</span>
-            <h4>{t}</h4>
-            <p>{d}</p>
-          </div>
-        ))}
+    </section>
+
+    {/* ---------------- CONTACT ---------------- */}
+    <section class="section section-alt" id="contact">
+      <div class="wrap">
+        <h2 class="sec-title">Contact</h2>
+        <p class="about-p" style="margin-top: 14px;">
+          Email me at <a class="tlink" href={`mailto:${contactEmail}`}>{contactEmail}</a>, or use the
+          <a class="tlink" href="/contact">contact form</a>.
+        </p>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <Footer />
 </Base>

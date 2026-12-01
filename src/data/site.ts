@@ -1,20 +1,105 @@
-/* Shared site-wide data used by the layout, nav, and footer. */
+/* Shared site-wide data used by the layout, nav, footer, and home page. */
 
 export const navLinks: [string, string][] = [
+  ['Experience', '/#experience'],
   ['Apps', '/#apps'],
-  ['monitr', '/monitr'],
+  ['Monitr', '/monitr'],
+  ['Shut', '/projects/shut/'],
   ['Research', '/#research'],
-  ['Websites', '/#websites'],
-  ['Hire', '/#hire'],
-  ['About', '/#studio'],
-  ['Contact', '/contact'],
+  ['Education', '/#education'],
+  ['About', '/#about'],
 ];
+
+/* Recruiter / portfolio contact. App support uses support@zawmbi.com instead. */
+export const contactEmail = 'LJMansour02@gmail.com';
+export const supportEmail = 'support@zawmbi.com';
 
 export const socials = {
   github: 'https://github.com/zawmbi',
   linkedin: 'https://linkedin.com/in/lindamansourr',
   twitter: 'https://twitter.com/zawmbiawmbi',
 };
+
+export const appStore = {
+  attendize: 'https://apps.apple.com/us/app/attendize/id6760735854',
+  shut: 'https://apps.apple.com/us/app/shut-lock-to-focus/id6814712818',
+  animalRestaurantTracker: 'https://apps.apple.com/us/app/ar-game-progress-tracker/id6812187067',
+};
+
+export const repos = {
+  shut: 'https://github.com/zawmbi/shut-ios-duo-app',
+  attendize: 'https://github.com/zawmbi/class-attendance-tracker-ios-android',
+  animalRestaurantTracker: 'https://github.com/zawmbi/animal-restaurant-tracker-app',
+  phylabeler: 'https://github.com/zawmbi/phylabeler',
+  missmap: 'https://github.com/zawmbi/MissMap',
+};
+
+export interface Job {
+  role: string;
+  place: string;
+  href?: string;
+  dates: string;
+  desc: string;
+}
+
+export const experience: Job[] = [
+  {
+    role: 'Software Engineer Intern',
+    place: 'decisio media',
+    dates: 'Oct 2026 – present',
+    desc: 'Built the company\'s production iOS and Android app in React Native (Expo, TypeScript), replacing a web wrapper, for a product with about 12,000 signups. Designed and built the "For You" ranking service (Node/TypeScript on Firebase Functions, PostgreSQL) with fallback queries so narrow genre filters still return a full batch of 24 titles.',
+  },
+  {
+    role: 'Co-Founder & Software Engineer',
+    place: 'Monitr (monitr.xyz)',
+    href: 'https://monitr.xyz',
+    dates: 'Jan 2026 – present',
+    desc: 'Co-built Monitr; I own the Node/Express backend and data layer. One schema for 95+ external APIs including FRED and SEC EDGAR, Redis caching with backup sources, live news summaries on the Anthropic API, Firebase Auth, and Docker and GitHub Actions with Playwright tests in CI.',
+  },
+  {
+    role: 'Research Assistant, Walker Lab',
+    place: 'University of Illinois Chicago',
+    dates: 'Sept 2023 – present',
+    desc: 'Python pipelines with caching and fuzzy species-name matching against the NCBI Entrez API. Built PhyLabeler and MissMap.',
+  },
+  {
+    role: 'Business Analyst Intern',
+    place: 'Kearney Activate (formerly Cervello)',
+    dates: 'May – Aug 2023',
+    desc: 'Automated the data extraction behind reporting dashboards, removing about 80 hours of work a month, and built a Power BI dashboard on Salesforce data.',
+  },
+  {
+    role: 'Teaching Assistant',
+    place: 'University of Illinois Chicago',
+    dates: 'Aug 2022 – May 2023, Aug 2025 – present',
+    desc: 'Lead weekly labs for CS 111 Python Fundamentals, a 460-student course.',
+  },
+];
+
+export const education = [
+  {
+    degree: 'M.S. in Biological Sciences',
+    place: 'University of Illinois Chicago',
+    dates: 'Aug 2025 – present',
+    note: 'In progress.',
+  },
+  {
+    degree: 'B.S. in Data Science',
+    place: 'University of Illinois Chicago, College of Engineering',
+    dates: 'May 2025',
+    note: 'Concentration in Bioinformatics.',
+  },
+];
+
+export const coursework =
+  'Data Structures, Database Systems, Query Processing in Database Systems (graduate), ML in Production (graduate).';
+
+export const skills: [string, string][] = [
+  ['Languages', 'TypeScript, JavaScript, Swift, Python, SQL, Bash'],
+  ['Web & mobile', 'React, React Native (Expo), SwiftUI, Flutter, Node/Express, REST APIs, Firebase'],
+  ['Data', 'PostgreSQL, MySQL, Redis, Pandas'],
+  ['Tools', 'Git, GitHub Actions, Playwright, Docker, GCP, Anthropic API'],
+];
 
 /* Brand glyphs (paths from simple-icons, 24×24 viewBox) for the footer row. */
 export const socialIcons = [

@@ -176,6 +176,8 @@ summary:focus-visible, [tabindex]:focus-visible {
 .project-shot { display: block; width: 100%; height: auto; }
 .project-shot-crop { aspect-ratio: 16 / 9; object-fit: cover; object-position: top center; }
 
+.image-top .image-slot__img { object-position: top center; }
+
 /* text-only entry (MissMap) */
 .note-entry { max-width: 860px; padding: 26px 30px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
 
@@ -293,6 +295,7 @@ summary:focus-visible, [tabindex]:focus-visible {
 .plan-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.1; letter-spacing: -.02em; margin: 0; color: var(--text); text-wrap: balance; }
 .plan-lead { font-size: 18px; color: var(--dim); margin: 12px 0 0; max-width: 62ch; text-wrap: pretty; }
 .plan-top { display: grid; grid-template-columns: 1.4fr 1fr; gap: 30px; align-items: center; }
+.plan-bet strong { font-weight: 700; }
 .plan-bet { border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; font-size: 16.5px; line-height: 1.55; color: var(--text); text-wrap: pretty; }
 .plan-block { margin-top: 32px; }
 .plan-h { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--text); margin: 0 0 14px; }
