@@ -1,10 +1,10 @@
 ---
 /* Zawmbi creature — "Ghoul" colorway.
    kind="head" → the stitched-crown head, built to inline SVG at build time
-   (used for the nav / footer / newsletter marks + favicon colorway).
+   (used for the nav and footer marks + favicon colorway).
    kind="walk" → the exported 4-frame walk cycle, played from the spritesheet
    in zombie/export (copied to public/attachments/zawmbi-walk-spritesheet.png)
-   via a CSS filmstrip animation. No client JS. */
+   as a GIF, with a still frame under prefers-reduced-motion. No client JS. */
 interface Props {
   kind?: 'head' | 'walk';
   width?: number;
@@ -63,17 +63,22 @@ const isWalk = kind === 'walk';
 const headSvg = isWalk ? null : svg(mirror(HEAD));
 /* exported looping walk cycle (240×288) — see zombie/export/ */
 const WALK_GIF = '/attachments/zawmbi-walk-ghoul.gif';
+const WALK_STILL = '/attachments/zawmbi-walk-still.png';
 ---
 
 {isWalk ? (
-  <img
-    class:list={['zw-walk', cls]}
-    style={`width:${width}px;height:${Math.round(width * 288 / 240)}px;flex:0 0 auto`}
-    src={WALK_GIF}
-    alt={label}
-    width="240"
-    height="288"
-  />
+  <picture>
+    {/* Reduced motion: show the first frame instead of the looping walk. */}
+    <source srcset={WALK_STILL} media="(prefers-reduced-motion: reduce)" />
+    <img
+      class:list={['zw-walk', cls]}
+      style={`width:${width}px;height:${Math.round(width * 288 / 240)}px;flex:0 0 auto`}
+      src={WALK_GIF}
+      alt={label}
+      width="240"
+      height="288"
+    />
+  </picture>
 ) : (
   <span
     class:list={['zw-head', cls]}
