@@ -14,7 +14,7 @@ const steps = shutWalkthrough.filter((s) => asset(s.src));
 
 <Base
   title="Shut, a focus timer for iPhone · Linda Mansour"
-  description="Shut is a focus timer for iPhone with one input. Pick a length and lock your phone, and a block begins. Unlock early and the block breaks."
+  description="Shut is a focus timer for iPhone, inspired by the iPhone Duo. Pick a length and lock your phone, and a block begins. Unlock early and the block breaks."
 >
   <Nav />
 
@@ -28,8 +28,17 @@ const steps = shutWalkthrough.filter((s) => asset(s.src));
             <h1 class="mon-title">{shut.name}</h1>
             <p class="mon-tag">{shut.tagline}</p>
             <p class="cs-meta">Solo developer. Swift 6, SwiftUI, SwiftData. On the App Store.</p>
-            <p class="mon-blurb">{shut.blurb}</p>
-            <p class="mon-blurb">The lock is the commitment. There is no blocklist to edit and no snooze button.</p>
+            <p class="mon-blurb">
+              Shut started with the iPhone Duo. When Apple released its foldable, I wanted a focus
+              timer where closing the phone is the whole interface: fold it shut and you're focusing.
+              I built Shut around that idea, with the timer meant for the outer display.
+            </p>
+            <p class="mon-blurb">
+              Version 1.0 uses the lock instead, so it works on every iPhone. Pick a length, lock
+              your phone, and a block begins. Unlock early or wander into another app and the block
+              breaks, though you get ten seconds to lock it again first. I left out blocklists and
+              snooze buttons on purpose; the lock is the commitment.
+            </p>
             <div class="mon-cta">
               <a class="btn btn-solid btn-lg" href={shut.appStore} target="_blank" rel="noreferrer">View on the App Store</a>
               <a class="tlink" href={repos.shut} target="_blank" rel="noreferrer">View the code</a>

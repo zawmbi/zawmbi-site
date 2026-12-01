@@ -10,7 +10,7 @@
 
 export const shut = {
   name: 'Shut',
-  tagline: 'A focus timer for iPhone that starts when you lock the phone.',
+  tagline: 'A focus timer for iPhone, inspired by the iPhone Duo.',
   oneLine: 'Shut is a focus timer for iPhone. Pick a length, lock your phone, and a focus block begins.',
   blurb:
     'A focus timer with one input. Pick a length and lock your phone, and a block begins. Unlock it early, or go off into another app, and the block breaks. You get a 10-second grace period to lock it again first.',

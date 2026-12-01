@@ -24,6 +24,7 @@ export const appStore = {
   attendize: 'https://apps.apple.com/us/app/attendize/id6760735854',
   shut: 'https://apps.apple.com/us/app/shut-lock-to-focus/id6814712818',
   animalRestaurantTracker: 'https://apps.apple.com/us/app/ar-game-progress-tracker/id6812187067',
+  decisio: 'https://apps.apple.com/us/app/decisio-media-streaming-guide/id6747052314',
 };
 
 export const repos = {
@@ -46,6 +47,7 @@ export const experience: Job[] = [
   {
     role: 'Software Engineer Intern',
     place: 'decisio media',
+    href: 'https://apps.apple.com/us/app/decisio-media-streaming-guide/id6747052314',
     dates: 'Oct 2026 – present',
     desc: 'Built the company\'s production iOS and Android app in React Native (Expo, TypeScript), replacing a web wrapper, for a product with about 12,000 signups. Designed and built the "For You" ranking service (Node/TypeScript on Firebase Functions, PostgreSQL) with fallback queries so narrow genre filters still return a full batch of 24 titles.',
   },

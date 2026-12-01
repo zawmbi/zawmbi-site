@@ -402,7 +402,7 @@ textarea.contact-input { resize: vertical; min-height: 130px; }
   .nav-menu { display: block; }
   .hero-grid { grid-template-columns: 1fr; gap: 40px; }
   .hero-card { justify-self: start; }
-  .project { grid-template-columns: 1fr; }
+  .project:not(.project-wide):not(.project-noimg) { grid-template-columns: 1fr; }
   .project-media { border-right: 0; border-bottom: 1px solid var(--line); }
   .two-col { grid-template-columns: 1fr; gap: 40px; }
   .footer-grid { grid-template-columns: 1fr; }
@@ -433,4 +433,38 @@ textarea.contact-input { resize: vertical; min-height: 130px; }
   .plan-row { grid-template-columns: 1fr; gap: 3px; }
   .skills div { grid-template-columns: 1fr; gap: 2px; }
   .footer-cols { grid-template-columns: 1fr; }
+}
+
+/* ---------- warmth: tinted sections, bigger media, mascot touches ---------- */
+:root {
+  --tint-sage: #e3ece7;   /* from the mascot's grey-greens */
+  --tint-cream: #f3eee3;
+  --tint-mint: #dfeae4;
+}
+#experience { background: var(--tint-sage); border-color: #cddbd3; }
+#research { background: var(--tint-mint); border-color: #c8d9cf; }
+#education { background: var(--tint-cream); border-color: #e2d9c6; }
+#contact { background: var(--accent); color: #fff; border: 0; }
+#contact .sec-title, #contact .about-p { color: #fff; }
+#contact .tlink { color: #fff; }
+#contact .tlink:hover { color: #dff3ea; }
+#contact a:focus-visible { outline-color: #fff; }
+.contact-band { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+
+.sec-title { position: relative; }
+.hero-sub .tlink { font-weight: 600; }
+.project:not(.project-wide):not(.project-noimg) { grid-template-columns: 440px 1fr; }
+.project-media { background: var(--tint-sage); padding: 40px; }
+.project-wide .project-media { background: var(--text); }
+.project-wide .project-media .cz-viewport { border: 0; border-radius: 0; }
+.project-wide .project-media .cz-dots { margin: 10px 0 14px; }
+.project-wide .project-media .cz-dot { border-color: #f1f1ed; }
+.project-wide .project-media .cz-dot[aria-selected="true"] { background: #f1f1ed; }
+.device-phone { max-width: 280px; }
+.project-mark { display: inline-flex; line-height: 0; }
+.row-role { color: var(--text); }
+.row-dates { font-weight: 500; color: var(--accent); }
+.hero { background: linear-gradient(180deg, var(--bg) 0%, var(--tint-cream) 100%); }
+@media (max-width: 920px) {
+  .project:not(.project-wide):not(.project-noimg) { grid-template-columns: 1fr; }
 }
