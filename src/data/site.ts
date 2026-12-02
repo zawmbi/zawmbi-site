@@ -83,7 +83,7 @@ export const education = [
     degree: 'M.S. in Biological Sciences',
     place: 'University of Illinois Chicago',
     dates: 'Aug 2025 – present',
-    note: 'In progress.',
+    note: 'In progress, and computational at its core. My thesis is MissMap, a Python pipeline that maps which sequence data is public for each plant species, and PhyLabeler comes out of the same work in the Walker Lab. Graduate coursework: Query Processing in Database Systems and ML in Production.',
   },
   {
     degree: 'B.S. in Data Science',
@@ -94,7 +94,7 @@ export const education = [
 ];
 
 export const coursework =
-  'Data Structures, Database Systems, Query Processing in Database Systems (graduate), ML in Production (graduate).';
+  'Data Structures and Database Systems.';
 
 export const skills: [string, string][] = [
   ['Languages', 'TypeScript, JavaScript, Swift, Python, SQL, Bash'],
