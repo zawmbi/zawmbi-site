@@ -1,34 +1,20 @@
 /* monitr case-study content. Edit freely as the product evolves. */
 
 export const monitr = {
-  name: 'monitr',
+  name: 'Monitr',
   tagline: 'A live situation room for world events.',
   blurb:
-    'monitr aggregates 150+ news sources into an interactive dashboard of trending topics, a 3D world map, elections, conflicts, and markets, with a real-time social layer of chat, profiles, and presence on top.',
+    'Monitr aggregates 150+ news sources into an interactive dashboard of trending topics, a 3D world map, elections, conflicts, and markets, with a real-time social layer of chat, profiles, and presence on top.',
   status: 'Live · Alpha',
   href: 'https://monitr.xyz',
   platforms: ['Web', 'Desktop', 'Mobile'],
 };
 
-/* Headline numbers for the stats strip. */
-export const monitrStats: [string, string][] = [
-  ['150+', 'news sources'],
-  ['~57', 'cloud functions'],
-  ['9', 'colorway themes'],
-  ['Real-time', 'feed & presence'],
-];
-
-/* Stack tags. */
-export const monitrTechTags = [
-  'React', 'Vite', 'Three.js', 'Firebase', 'Node.js', 'PostgreSQL',
-  'WebSockets', 'Docker', 'nginx', 'Cloudflare', 'DigitalOcean', 'GDELT',
-];
-
 /* ───────────────────────────── THEME SCREENSHOTS ─────────────────────────────
-   Drop your monitr theme PNGs into  public/attachments/monitr/  using the
+   Drop your monitr theme PNGs into  src/assets/monitr/  using the
    filenames below (or rename both the file and the `src` here to match).
-   Until a file exists, its slide shows a tinted placeholder with the theme name,
-   so the gallery looks intentional before the images land.
+   A slide whose file doesn't exist is skipped.
+
    The nine colorways, in the app's theme-picker order.
    ──────────────────────────────────────────────────────────────────────────── */
 export interface ThemeShot {
@@ -38,20 +24,20 @@ export interface ThemeShot {
 }
 
 export const monitrThemes: ThemeShot[] = [
-  { name: 'Ruby', accent: '#e34155', src: '/attachments/monitr/ruby.png' },
-  { name: 'Dune', accent: '#df8f3d', src: '/attachments/monitr/dune.png' },
-  { name: 'Amber', accent: '#efa92f', src: '/attachments/monitr/amber.png' },
-  { name: 'Terra', accent: '#46d07e', src: '/attachments/monitr/terra.png' },
-  { name: 'Azure', accent: '#3ea6ff', src: '/attachments/monitr/azure.png' },
-  { name: 'Amethyst', accent: '#a06cf0', src: '/attachments/monitr/amethyst.png' },
-  { name: 'Fleur', accent: '#ef5fa0', src: '/attachments/monitr/fleur.png' },
-  { name: 'Yin', accent: '#f2f2f2', src: '/attachments/monitr/yin.png' },
-  { name: 'Yang', accent: '#1c1c1c', src: '/attachments/monitr/yang.png' },
+  { name: 'Ruby', accent: '#e34155', src: 'monitr/ruby.png' },
+  { name: 'Dune', accent: '#df8f3d', src: 'monitr/dune.png' },
+  { name: 'Amber', accent: '#efa92f', src: 'monitr/amber.png' },
+  { name: 'Terra', accent: '#46d07e', src: 'monitr/terra.png' },
+  { name: 'Azure', accent: '#3ea6ff', src: 'monitr/azure.png' },
+  { name: 'Amethyst', accent: '#a06cf0', src: 'monitr/amethyst.png' },
+  { name: 'Fleur', accent: '#ef5fa0', src: 'monitr/fleur.png' },
+  { name: 'Yin', accent: '#f2f2f2', src: 'monitr/yin.png' },
+  { name: 'Yang', accent: '#1c1c1c', src: 'monitr/yang.png' },
 ];
 
 /* ───────────────────────────── GUIDED-TOUR SHOTS ─────────────────────────────
-   The walkthrough carousel. Drop these into public/attachments/monitr/ too.
-   Each slide shows a captioned placeholder until the file lands.
+   The walkthrough carousel. Drop these into src/assets/monitr/ too.
+
    ──────────────────────────────────────────────────────────────────────────── */
 export interface TourShot {
   name: string;
@@ -59,16 +45,16 @@ export interface TourShot {
 }
 
 export const monitrTour: TourShot[] = [
-  { name: 'The control panel', src: '/attachments/monitr/tour-control-panel.png' },
-  { name: 'The 3D globe', src: '/attachments/monitr/tour-globe.png' },
-  { name: 'Country deep-dive', src: '/attachments/monitr/tour-country.png' },
-  { name: 'Elections mode', src: '/attachments/monitr/tour-elections.png' },
-  { name: 'Live chat & inbox', src: '/attachments/monitr/tour-chat.png' },
-  { name: 'Public profiles', src: '/attachments/monitr/tour-profile.png' },
-  { name: 'Admin & moderation', src: '/attachments/monitr/tour-admin.png' },
-  { name: 'The economic dashboard', src: '/attachments/monitr/tour-dashboard.png' },
+  { name: 'The control panel', src: 'monitr/tour-control-panel.png' },
+  { name: 'The 3D globe', src: 'monitr/tour-globe.png' },
+  { name: 'Country deep-dive', src: 'monitr/tour-country.png' },
+  { name: 'Elections mode', src: 'monitr/tour-elections.png' },
+  { name: 'Live chat & inbox', src: 'monitr/tour-chat.png' },
+  { name: 'Public profiles', src: 'monitr/tour-profile.png' },
+  { name: 'Admin & moderation', src: 'monitr/tour-admin.png' },
+  { name: 'The economic dashboard', src: 'monitr/tour-dashboard.png' },
 
-  { name: 'Watchlist & alerts', src: '/attachments/monitr/tour-watchlist.png' },
+  { name: 'Watchlist & alerts', src: 'monitr/tour-watchlist.png' },
 ];
 
 /* What it does — the feature surface. */
@@ -101,8 +87,8 @@ export const monitrArch = [
 /* ───────────────────────── "THE PROBLEM" PLANNING TAB ─────────────────────────
    The thinking behind monitr — written as a planning doc for the case study. */
 export const monitrProblem = {
-  lead: 'Staying genuinely informed about the world has never been harder. The raw information is out there, but it is scattered across hundreds of outlets, social feeds, market tickers, and maps, each with its own bias, refresh rate, and login. Holding a real-time picture in your head means juggling a dozen tabs and still missing how the pieces connect.',
-  bet: 'The bet: the real-time web, cheap global event data like GDELT, and serverless infrastructure have finally made a one-person “situation room” feasible, something that used to take a newsroom.',
+  lead: 'Staying informed about the world has never been harder. The raw information is out there, but it is scattered across hundreds of outlets, social feeds, market tickers, and maps, each with its own bias, refresh rate, and login. Holding a real-time picture in your head means juggling a dozen tabs and still missing how the pieces connect.',
+  bet: 'The bet: the real-time web, cheap global event data like GDELT, and serverless infrastructure make a personal “situation room” feasible for a small team to build and run, something that used to take a newsroom.',
 };
 
 export const monitrProblemPoints: [string, string][] = [
@@ -133,5 +119,5 @@ export const monitrGoals: [string, string][] = [
 export const monitrPrinciples: [string, string][] = [
   ['Aggregate, don’t replace', 'Surface and connect primary sources, and always link back out to them, never posing as the origin.'],
   ['Security & cost are features', 'Default-deny rules, rate limiting, and quota-aware deploys are part of the product, built in from the start.'],
-  ['Runnable by one person', 'Cheap data feeds, serverless, and a hybrid backend keep a one-operator situation room sustainable.'],
+  ['Runnable by a small team', 'Cheap data feeds, serverless, and a hybrid backend keep the situation room affordable to run.'],
 ];

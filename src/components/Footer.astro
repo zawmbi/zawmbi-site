@@ -1,16 +1,16 @@
 ---
 import Ghoul from './Ghoul.astro';
-import { socials, socialIcons } from '../data/site';
+import { socials, socialIcons, contactEmail, appStore } from '../data/site';
 ---
 
 <footer class="footer">
   <div class="wrap footer-grid">
-    <div class="footer-brand">
+    <div>
       <a class="brand" href="/">
-        <span class="brand-mark"><Ghoul kind="head" width={32} label="Zawmbi" /></span>
-        <span class="wordmark">Zawmbi</span>
+        <span class="brand-mark"><Ghoul kind="head" width={30} label="Zawmbi mascot" /></span>
+        <span class="wordmark">Linda Mansour</span>
       </a>
-      <p class="footer-tag">I design, build, and ship software.</p>
+      <p class="footer-tag">Software engineer in Chicago.</p>
       <div class="footer-socials">
         {socialIcons.map((s) => (
           <a href={s.href} target="_blank" rel="noreferrer" aria-label={s.label}>
@@ -21,27 +21,32 @@ import { socials, socialIcons } from '../data/site';
     </div>
     <div class="footer-cols">
       <div class="footer-col">
-        <h5>Apps</h5>
-        <a href="/monitr">monitr</a><a href="/attendize">Attendize</a><a href="/projects/shut/">Shut</a><a href="/#lab">Syllabus to Calendar</a>
+        <h2>Apps</h2>
+        <a href="/monitr">Monitr</a>
+        <a href="/attendize">Attendize</a>
+        <a href="/projects/shut/">Shut</a>
+        <a href={appStore.animalRestaurantTracker} target="_blank" rel="noreferrer">Animal Restaurant Tracker</a>
       </div>
       <div class="footer-col">
-        <h5>Work</h5>
-        <a href="/#websites">Websites</a><a href="/#hire">Hire me</a><a href="/#studio">About</a><a href="/#lab">In the lab</a>
+        <h2>Site</h2>
+        <a href="/#experience">Experience</a>
+        <a href="/#research">Research</a>
+        <a href="/#education">Education</a>
+        <a href="/#about">About</a>
       </div>
       <div class="footer-col">
-        <h5>Say hi</h5>
-        <a href="/contact">Contact</a>
-        <a href="mailto:linda@zawmbi.com">linda@zawmbi.com</a>
+        <h2>Contact</h2>
+        <a href="/contact">Contact form</a>
+        <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
         <a href={socials.github} target="_blank" rel="noreferrer">GitHub</a>
         <a href={socials.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
         <a href={socials.twitter} target="_blank" rel="noreferrer">Twitter</a>
-        <a href="/#notify">Get notified</a>
       </div>
     </div>
   </div>
   <div class="wrap footer-base">
-    <span>© 2026 Zawmbi</span>
-    <a href="/privacy">Privacy</a>
+    <span>© 2026 Linda Mansour</span>
+    <a href="/privacy">App privacy policies</a>
     <span>zawmbi.com</span>
   </div>
 </footer>

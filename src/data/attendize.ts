@@ -1,34 +1,21 @@
 /* Attendize case-study content. Edit freely as the product evolves.
-   Screenshots live in  public/attachments/attendize/  — until a file exists,
-   each slot shows an intentional placeholder so the page reads while pre-launch. */
+   Screenshots live in  src/assets/attendize/. A missing file
+   renders nothing. */
 
 export const attendize = {
   name: 'Attendize',
-  tagline: 'Attendance, with momentum.',
+  tagline: 'An attendance tracker for college and grad students.',
   blurb:
-    'Attendize turns attendance into momentum. Students log Present, Late, or Absent for each class, see exactly how many classes they can still safely miss, forecast their end-of-term percentage, and earn XP, ranks, streaks, and badges along the way.',
-  status: 'App Store submission ready',
+    'In Attendize, students log Present, Late, or Absent for each class, see exactly how many classes they can still safely miss, forecast their end-of-term percentage, and earn XP, ranks, streaks, and badges for showing up.',
+  status: 'On the App Store',
+  appStore: 'https://apps.apple.com/us/app/attendize/id6760735854',
   platforms: ['iPhone', 'iPad'],
-  heroShot: '/attachments/attendize/dashboard-ring.png',
-  icon: '/attachments/attendize/icon.png',
+  heroShot: 'attendize/dashboard-ring.png',
+  icon: 'attendize/icon.png',
 };
 
-/* Quick facts strip. */
-export const attendizeFacts: [string, string][] = [
-  ['Role', 'Designed & built end-to-end, solo'],
-  ['Platforms', 'iPhone + iPad'],
-  ['Year', '2026'],
-  ['Status', 'App Store submission ready'],
-];
-
-/* Stack tags for the hero. */
-export const attendizeTechTags = [
-  'React Native', 'Expo (SDK 53)', 'TypeScript', 'Expo Router', 'Zustand',
-  'NativeWind', 'Reanimated 3', 'react-native-svg', 'Firebase', 'EAS Build',
-];
-
 /* ───────────────────────── SIGNATURE FEATURES (with a screenshot each) ─────────
-   Drop the matching PNGs into public/attachments/attendize/. */
+   Drop the matching PNGs into src/assets/attendize/. */
 export interface SigFeature {
   title: string;
   body: string;
@@ -40,25 +27,25 @@ export const attendizeSignature: SigFeature[] = [
   {
     title: 'The Momentum Ring',
     body: 'The dashboard hero. One glanceable ring combines XP progress, current academic rank, and your active streak, so opening the app immediately tells you where you stand.',
-    shot: '/attachments/attendize/dashboard-ring.png',
+    shot: 'attendize/dashboard-ring.png',
     shotName: 'Dashboard — Momentum Ring',
   },
   {
     title: 'The Buffer',
     body: 'The number students actually want: exactly how many classes you can still miss before you drop below your required percentage, computed live as you check in.',
-    shot: '/attachments/attendize/buffer-gauge.png',
+    shot: 'attendize/buffer-gauge.png',
     shotName: 'Class Detail — Buffer Gauge',
   },
   {
     title: 'End-of-term Forecast',
     body: 'Projects your final attendance from your current trend, runs what-if scenarios, and flags at-risk classes with confidence bands so there are no surprises at finals.',
-    shot: '/attachments/attendize/forecast.png',
+    shot: 'attendize/forecast.png',
     shotName: 'Forecast — projection + what-if',
   },
   {
     title: 'Gamification',
     body: 'Academic ranks from Freshman to Valedictorian, daily streaks, and a twelve-badge trophy case, with a guided first-run checklist to get a new student set up fast.',
-    shot: '/attachments/attendize/trophy-case.png',
+    shot: 'attendize/trophy-case.png',
     shotName: 'Trophy Case — ranks + badges',
   },
 ];
@@ -81,7 +68,7 @@ export const attendizeTokens: { name: string; hex: string }[] = [
 
 /* Design-system talking points. */
 export const attendizeDesign: [string, string][] = [
-  ['Tokenized, light + dark', 'A full system on OKLCH color tokens, a 4-point spacing scale, a type scale, radii, elevation, and motion curves, themed end to end.'],
+  ['Tokenized, light + dark', 'A full system on OKLCH color tokens, a 4-point spacing scale, a type scale, radii, elevation, and motion curves, applied across every screen in light and dark.'],
   ['Typography', 'Fraunces, a display serif, carries the hero numerals and rank names; Outfit handles the UI text.'],
   ['A bespoke icon family', 'A cohesive set of 33 glyphs, all drawn on a single 24px grid for a consistent weight and rhythm.'],
   ['An academic companion', 'A calm identity in deep spruce green and honey gold, with tactile depth from gradients, soft shadows, grain, and glass.'],
@@ -97,19 +84,19 @@ export const attendizeComponents: BrandObject[] = [
   {
     title: 'Momentum Ring',
     detail: 'A single hero object that folds XP progress, current rank, and streak into one ring.',
-    shot: '/attachments/attendize/ring-spec.png',
+    shot: 'attendize/ring-spec.png',
   },
   {
     title: 'Buffer Gauge',
     detail: 'A 270° gauge showing, at a glance, how many classes you can still miss before dropping below target.',
-    shot: '/attachments/attendize/gauge-spec.png',
+    shot: 'attendize/gauge-spec.png',
   },
 ];
 
 /* Under the hood — the engineering. */
 export const attendizeTech: [string, string][] = [
   ['Cross-platform foundation', 'React Native and Expo (SDK 53), fully typed in TypeScript, with file-based Expo Router navigation, a custom tab bar, and a center Check-In button.'],
-  ['A real iPad layout', 'A custom responsive system that becomes a sidebar with multi-column content on tablet and bottom tabs on phone, rather than a stretched-up phone screen.'],
+  ['A real iPad layout', 'A custom responsive system: a sidebar with multi-column content on iPad, and bottom tabs on iPhone.'],
   ['From-scratch iOS UI kit', 'Sheets, segmented controls, steppers, sliders, and toggles built by hand, plus bespoke SVG data-viz, with no heavy third-party UI library.'],
   ['Custom graphics & motion', 'react-native-svg and Reanimated 3 drive the Momentum Ring, Buffer Gauge, sparkline, forecast chart, and celebrations, all built to respect reduced motion.'],
   ['State & engines', 'Zustand stores persisted with AsyncStorage feed a gamification engine and a forecasting engine that both derive from one attendance record store, so there is no schema migration.'],
@@ -133,12 +120,12 @@ export interface GalleryShot {
   accent: string;
 }
 export const attendizeGallery: GalleryShot[] = [
-  { name: 'Dashboard — Momentum Ring', src: '/attachments/attendize/dashboard-ring.png', accent: '#2F5247' },
-  { name: 'Quick Check-In — +XP', src: '/attachments/attendize/check-in.png', accent: '#E0A53D' },
-  { name: 'Class Detail — Buffer Gauge', src: '/attachments/attendize/buffer-gauge.png', accent: '#2F5247' },
-  { name: 'Forecast & what-if', src: '/attachments/attendize/forecast.png', accent: '#E0A53D' },
-  { name: 'Insights — consistency heatmap', src: '/attachments/attendize/insights.png', accent: '#2F5247' },
-  { name: 'Trophy Case — ranks & badges', src: '/attachments/attendize/trophy-case.png', accent: '#E0A53D' },
-  { name: 'Light + dark', src: '/attachments/attendize/light-dark.png', accent: '#2F5247' },
-  { name: 'The full iPad layout', src: '/attachments/attendize/ipad.png', accent: '#E0A53D' },
+  { name: 'Dashboard — Momentum Ring', src: 'attendize/dashboard-ring.png', accent: '#2F5247' },
+  { name: 'Quick Check-In — +XP', src: 'attendize/check-in.png', accent: '#E0A53D' },
+  { name: 'Class Detail — Buffer Gauge', src: 'attendize/buffer-gauge.png', accent: '#2F5247' },
+  { name: 'Forecast & what-if', src: 'attendize/forecast.png', accent: '#E0A53D' },
+  { name: 'Insights — consistency heatmap', src: 'attendize/insights.png', accent: '#2F5247' },
+  { name: 'Trophy Case — ranks & badges', src: 'attendize/trophy-case.png', accent: '#E0A53D' },
+  { name: 'Light + dark', src: 'attendize/light-dark.png', accent: '#2F5247' },
+  { name: 'The full iPad layout', src: 'attendize/ipad.png', accent: '#E0A53D' },
 ];

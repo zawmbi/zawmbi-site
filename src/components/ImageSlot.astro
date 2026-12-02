@@ -1,21 +1,43 @@
 ---
-/* Image placeholder that becomes a real <img> as soon as you give it a `src`.
-   Drop your file in  public/attachments/  and set the src in index.astro
-   (see the "YOUR IMAGES" block at the top of that file). With no src — or if the
-   referenced file is missing — it renders the styled empty-state box so the
-   layout still reads. */
+/* A screenshot from src/assets, resized and served as avif/webp. With no src,
+   or a src with no file behind it, it renders nothing. */
+import { Picture } from 'astro:assets';
+import { asset } from '../lib/images';
+
 interface Props {
   src?: string;
   alt?: string;
-  placeholder?: string;
   class?: string;
   style?: string;
+  widths?: number[];
+  sizes?: string;
+  eager?: boolean;
 }
 
-const { src = '', alt = '', placeholder = 'Drop an image', class: cls = '', style = '' } = Astro.props;
+const {
+  src = '',
+  alt = '',
+  class: cls = '',
+  style = '',
+  widths = [400, 800],
+  sizes = '(max-width: 720px) 90vw, 400px',
+  eager = false,
+} = Astro.props;
+const img = asset(src);
+const w = img ? widths.filter((n) => n <= img.width) : [];
 ---
 
-<div class:list={['image-slot', cls]} style={style}>
-  <span class="image-slot__cap">{placeholder}</span>
-  {src && <img class="image-slot__img" src={src} alt={alt} loading="lazy" onerror="this.remove()" />}
-</div>
+{img && (
+  <div class:list={['image-slot', cls]} style={style}>
+    <Picture
+      src={img}
+      alt={alt}
+      class="image-slot__img"
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      widths={w.length ? w : [img.width]}
+      sizes={sizes}
+      loading={eager ? 'eager' : 'lazy'}
+    />
+  </div>
+)}
