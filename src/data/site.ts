@@ -14,6 +14,17 @@ export const navLinks: [string, string][] = [
 export const contactEmail = 'LJMansour02@gmail.com';
 export const supportEmail = 'support@zawmbi.com';
 
+/* The company behind the solo apps, shown on the home page. */
+export const company = {
+  name: 'Zawmbi Productions',
+  intro: "Zawmbi Productions LLC is the Illinois software company I founded and own. It's the home for the apps I build on my own:",
+  apps: [
+    { name: 'Attendize', desc: 'an attendance tracker for college and grad students.' },
+    { name: 'Shut', desc: 'a focus timer that starts when you lock your phone.' },
+    { name: 'Animal Restaurant Tracker', desc: 'a companion app for the game Animal Restaurant.' },
+  ],
+};
+
 export const socials = {
   github: 'https://github.com/zawmbi',
   linkedin: 'https://linkedin.com/in/lindamansourr',

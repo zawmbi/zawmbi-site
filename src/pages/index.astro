@@ -6,7 +6,7 @@ import Footer from '../components/Footer.astro';
 import Ghoul from '../components/Ghoul.astro';
 import ImageSlot from '../components/ImageSlot.astro';
 import Carousel from '../components/Carousel.astro';
-import { socials, contactEmail, experience, education, coursework, skills, appStore, repos } from '../data/site';
+import { socials, contactEmail, supportEmail, company, experience, education, coursework, skills, appStore, repos } from '../data/site';
 import { monitrThemes } from '../data/monitr';
 import { websites } from '../data/websites';
 import { researchProjects } from '../data/research';
@@ -378,6 +378,27 @@ const site = websites[0];
             <div class="maker-role">Software engineer, Chicago</div>
           </div>
         </div>
+      </div>
+    </section>
+
+    {/* ---------------- COMPANY ---------------- */}
+    <section class="section section-alt" id="company">
+      <div class="wrap">
+        <div class="sec-head" style="margin-bottom: 20px;">
+          <h2 class="sec-title">{company.name}</h2>
+        </div>
+        <p class="about-p">{company.intro}</p>
+        <dl class="rows company-apps">
+          {company.apps.map((app) => (
+            <div class="row">
+              <dt class="row-role">{app.name}:</dt>
+              <dd class="row-desc">{app.desc}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="about-p">
+          Questions about an app? Email <a class="tlink" href={`mailto:${supportEmail}`}>{supportEmail}</a>.
+        </p>
       </div>
     </section>
 
