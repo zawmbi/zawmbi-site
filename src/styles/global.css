@@ -145,6 +145,9 @@ summary:focus-visible, [tabindex]:focus-visible {
 .row-place { font-size: 16px; color: var(--dim); margin: 2px 0 0; }
 .row-place a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .row-desc { font-size: 16px; color: var(--text); margin: 8px 0 0; max-width: 42em; text-wrap: pretty; }
+.company-apps { margin: 24px 0; }
+.company-apps .row { align-items: baseline; }
+.company-apps .row-desc { margin: 0; }
 .after-rows { max-width: 860px; font-size: 16px; color: var(--dim); margin: 22px 0 0; text-wrap: pretty; }
 .after-rows strong { color: var(--text); font-weight: 600; }
 
@@ -444,6 +447,7 @@ textarea.contact-input { resize: vertical; min-height: 130px; }
 #experience { background: var(--tint-sage); border-color: #cddbd3; }
 #research { background: var(--tint-mint); border-color: #c8d9cf; }
 #education { background: var(--tint-cream); border-color: #e2d9c6; }
+#company { background: var(--tint-sage); border-color: #cddbd3; }
 #contact { background: var(--accent); color: #fff; border: 0; }
 #contact .sec-title, #contact .about-p { color: #fff; }
 #contact .tlink { color: #fff; }
